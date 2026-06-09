@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DeltronAI — AI and automation consultancy. We design, build, and deploy AI systems for businesses that need results. Sydney, Australia.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="deltron/ai — AI & Automation Consultancy">
+  <meta property="og:description" content="AI and automation consultancy based in Sydney. We design, build, and deploy AI systems — from strategy to handover. 15+ years in enterprise tech.">
+  <meta property="og:url" content="https://deltronai.com.au/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://deltronai.com.au/">
+  <title>deltron/ai — AI & Automation Consultancy</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "DeltronAI",
+    "description": "AI and automation consultancy based in Sydney, Australia",
+    "url": "https://deltronai.com.au/",
+    "email": "tristan@deltronai.com.au",
+    "areaServed": "AU",
+    "founder": { "@type": "Person", "name": "Tristan Rogers" },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Miranda",
+      "addressRegion": "NSW",
+      "postalCode": "2228",
+      "addressCountry": "AU"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── BRAND TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bone:        #F5F0E3;
+      --bone-mid:    #EDE8DA;
+      --bone-dark:   #D9D2C0;
+      --anthracite:  #262626;
+      --anthracite-60: rgba(38,38,38,0.6);
+      --sandstone:   #A89C85;
+      --signal:      #D8531E;
+      --signal-dim:  rgba(216,83,30,0.15);
+      --inter:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono:        'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    body {
+      font-family: var(--inter);
+      background: var(--bone);
+      color: var(--anthracite);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── DOT GRID ──────────────────────────────────────────────── */
+    .dot-grid-dark {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dot-grid-bone {
+      background-image: radial-gradient(circle, rgba(38,38,38,0.10) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* ─── WORDMARK ──────────────────────────────────────────────── */
+    .wordmark {
+      font-family: var(--inter);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      color: var(--anthracite);
+      line-height: 1;
+      text-decoration: none;
+    }
+    .wordmark .sl { color: var(--signal); font-weight: 400; }
+    .wm-light { color: var(--bone); }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(38,38,38,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    #nav.scrolled {
+      background: rgba(245,240,227,0.94);
+      border-bottom-color: var(--bone-dark);
+    }
+    #nav.scrolled .wordmark { color: var(--anthracite); }
+    #nav.scrolled .nav-link { color: var(--sandstone); }
+    #nav.scrolled .nav-link:hover { color: var(--anthracite); }
+
+    .nav-wordmark { font-size: 22px; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--bone); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1.1rem;
+      background: var(--signal);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #bf4318; }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background-color: var(--anthracite);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 2.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Glows */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .glow-a {
+      top: 15%;
+      right: -8%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(216,83,30,0.14) 0%, transparent 65%);
+    }
+    .glow-b {
+      bottom: -15%;
+      left: -5%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(168,156,133,0.07) 0%, transparent 60%);
+    }
+    .glow-c {
+      top: 40%;
+      left: 40%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(216,83,30,0.05) 0%, transparent 60%);
+    }
+
+    /* Hero visual — abstract system diagram */
+    .hero-diagram {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50%;
+      height: 80%;
+      opacity: 0.35;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      padding-top: 8rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--signal);
+      flex-shrink: 0;
+    }
+
+    .hero-h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: var(--bone);
+      max-width: 780px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--signal);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--sandstone);
+      max-width: 500px;
+      margin-bottom: 3rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      background: var(--signal);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: background 0.2s;
+    }
+    .btn-signal:hover { background: #bf4318; }
+
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.6);
+      font-size: 13.5px;
+      font-weight: 400;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: all 0.2s;
+    }
+    .btn-ghost-light:hover {
+      border-color: rgba(255,255,255,0.45);
+      color: var(--bone);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      flex-wrap: wrap;
+    }
+
+    .metric-val {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--bone);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .metric-val span { color: var(--signal); }
+    .metric-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--sandstone);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* ─── CLIENTS BAR ───────────────────────────────────────────── */
+    #clients {
+      background: var(--bone-mid);
+      border-top: 1px solid var(--bone-dark);
+      border-bottom: 1px solid var(--bone-dark);
+      padding: 1.75rem 2.5rem;
+    }
+    .clients-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .clients-lbl {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sandstone);
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+    .divider-v {
+      width: 1px;
+      height: 24px;
+      background: var(--bone-dark);
+    }
+    .client-pills {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .client-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .client-pill-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--anthracite);
+      opacity: 0.55;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s;
+    }
+    .client-pill:hover .client-pill-name { opacity: 0.9; }
+    .client-pill-sector {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--sandstone);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SHARED SECTION CHROME ─────────────────────────────────── */
+    .sec { padding: 5.5rem 2.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .sec-label::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--signal);
+      flex-shrink: 0;
+    }
+    .sec-label.light { color: var(--signal); }
+
+    .sec-h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.6rem;
+    }
+
+    .sec-sub {
+      font-size: 1rem;
+      color: var(--anthracite-60);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-top: 0.75rem;
+    }
+
+    .sec-header { margin-bottom: 3.5rem; }
+
+    /* ─── SERVICES ──────────────────────────────────────────────── */
+    #services { background: var(--bone); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--bone-dark);
+      background: var(--bone-dark);
+    }
+
+    .svc {
+      background: var(--bone);
+      padding: 2.5rem 2rem;
+      border: none;
+      cursor: default;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .svc:hover { background: var(--bone-mid); }
+
+    .svc-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--signal);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.25rem;
+    }
+
+    .svc-icon {
+      margin-bottom: 1.25rem;
+      color: var(--signal);
+    }
+
+    .svc h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    .svc p {
+      font-size: 13.5px;
+      color: var(--anthracite-60);
+      line-height: 1.65;
+    }
+
+    .svc-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+    }
+    .svc-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 3px 8px;
+      border: 1px solid var(--bone-dark);
+      color: var(--sandstone);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── PROCESS ───────────────────────────────────────────────── */
+    #process {
+      background: var(--anthracite);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #process .sec-h2 { color: var(--bone); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 3.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-left: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .step {
+      padding: 2.5rem 2rem 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--signal);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--bone);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--sandstone);
+      line-height: 1.65;
+      opacity: 0.8;
+    }
+
+    /* ─── WORK ──────────────────────────────────────────────────── */
+    #work { background: var(--bone-mid); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      background: var(--bone);
+      border: 1px solid var(--bone-dark);
+      padding: 2.25rem 2rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+    }
+    .work-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--signal);
+      transition: width 0.3s;
+    }
+    .work-card:hover::before { width: 100%; }
+    .work-card:hover { border-color: rgba(216,83,30,0.3); }
+
+    .work-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--signal);
+      border: 1px solid rgba(216,83,30,0.35);
+      padding: 2px 9px;
+      display: inline-block;
+      margin-bottom: 1.1rem;
+    }
+
+    .work-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.65rem;
+    }
+
+    .work-card p {
+      font-size: 13.5px;
+      color: var(--anthracite-60);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .outcome-block {
+      padding: 0.85rem 1rem;
+      background: var(--bone-mid);
+      border-left: 2px solid var(--signal);
+    }
+    .outcome-lbl {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sandstone);
+      margin-bottom: 4px;
+    }
+    .outcome-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--anthracite);
+      line-height: 1.5;
+    }
+
+    /* ─── TOOLS BAR ─────────────────────────────────────────────── */
+    #tools {
+      background: var(--bone);
+      border-top: 1px solid var(--bone-dark);
+      border-bottom: 1px solid var(--bone-dark);
+      padding: 3rem 2.5rem;
+    }
+    .tools-inner { max-width: 1100px; margin: 0 auto; }
+    .tools-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sandstone);
+      margin-bottom: 1.25rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 13px;
+      border: 1px solid var(--bone-dark);
+      color: var(--sandstone);
+      background: var(--bone-mid);
+      letter-spacing: 0.03em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .tag:hover { border-color: var(--sandstone); color: var(--anthracite); }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────── */
+    #about { background: var(--bone); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      color: var(--anthracite);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .about-body-2 {
+      font-size: 0.95rem;
+      color: var(--anthracite-60);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .creds {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--bone-dark);
+    }
+    .cred {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--bone-dark);
+    }
+    .cred-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--signal);
+      border-radius: 50%;
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+    .cred-text {
+      font-size: 13.5px;
+      color: var(--anthracite-60);
+      line-height: 1.55;
+    }
+    .cred-text strong { font-weight: 600; color: var(--anthracite); }
+
+    /* Quote panel */
+    .quote-panel {
+      background: var(--anthracite);
+      padding: 2.75rem 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-panel-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .quote-panel-signal {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--signal);
+    }
+    .big-quote {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--signal);
+      line-height: 0.75;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .quote-text {
+      position: relative;
+      font-size: 1.05rem;
+      color: var(--bone);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+    .quote-attr {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sandstone);
+    }
+    .quote-role {
+      font-size: 12.5px;
+      color: var(--sandstone);
+      opacity: 0.6;
+      margin-top: 4px;
+    }
+
+    /* ─── CONTACT CTA ───────────────────────────────────────────── */
+    #contact { background: var(--anthracite); position: relative; overflow: hidden; }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    #contact .sec-h2 { color: var(--bone); }
+    #contact .sec-sub { color: var(--sandstone); max-width: 420px; }
+
+    .contact-card {
+      background: var(--bone);
+      padding: 2.75rem 2.25rem;
+      position: relative;
+    }
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--signal);
+    }
+    .contact-card-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 1.25rem;
+    }
+    .contact-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .contact-card p {
+      font-size: 13.5px;
+      color: var(--anthracite-60);
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+    .contact-email-link {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--anthracite);
+      text-decoration: none;
+      border-bottom: 1px solid var(--bone-dark);
+      padding-bottom: 2px;
+      display: inline-block;
+      margin-top: 1rem;
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-email-link:hover { border-color: var(--signal); color: var(--signal); }
+    .contact-abn {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--sandstone);
+      letter-spacing: 0.06em;
+      margin-top: 1.25rem;
+      opacity: 0.6;
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: #1a1a1a;
+      padding: 3.5rem 2.5rem 2rem;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-wm { font-size: 20px; }
+    .footer-tag {
+      font-size: 13px;
+      color: var(--sandstone);
+      opacity: 0.55;
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+    .footer-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .footer-col h4 {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sandstone);
+      opacity: 0.5;
+      margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      margin-bottom: 0.45rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--bone); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-legal {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.in { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    /* Industries section */
+    #industries { background: var(--bone); border-bottom: 1px solid var(--bone-dark); padding: 2.25rem 2.5rem; }
+    .industries-inner { max-width: 1100px; margin: 0 auto; }
+    .industries-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sandstone); opacity: 0.7; margin-bottom: 1.25rem; }
+    .industries-list { display: flex; flex-wrap: wrap; gap: 0; }
+    .industry-item { padding: 1rem 1.75rem 1rem 0; border-right: 1px solid var(--bone-dark); margin-right: 1.75rem; }
+    .industry-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .industry-name { font-size: 13.5px; font-weight: 600; color: var(--anthracite); margin-bottom: 3px; }
+    .industry-desc { font-size: 12px; color: var(--sandstone); }
+
+    /* Testimonial section */
+    #testimonial { background: var(--anthracite); padding: 4rem 2.5rem; position: relative; overflow: hidden; }
+    .testimonial-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+    .testimonial-rule { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--signal); }
+    .testimonial-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; }
+    .testimonial-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); margin-bottom: 2rem; }
+    .testimonial-quote { font-size: clamp(1.05rem, 2.5vw, 1.35rem); font-weight: 400; color: var(--bone); line-height: 1.72; margin-bottom: 2rem; font-style: normal; }
+    .testimonial-attr { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sandstone); }
+    .testimonial-role { font-size: 12.5px; color: var(--sandstone); opacity: 0.6; margin-top: 4px; }
+
+    /* btn-signal-sm */
+    .btn-signal-sm { font-size: 13px; padding: 0.75rem 1.5rem; }
+
+    /* Focus states — accessibility */
+    a:focus-visible, button:focus-visible, [href]:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      .hero-diagram { display: none; }
+    }
+    @media (max-width: 640px) {
+      #nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.25rem 3.5rem; }
+      .hero-metrics { gap: 1.5rem; margin-top: 2.5rem; flex-direction: column; }
+      .sec { padding: 3.5rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      #clients { padding: 1.5rem 1.25rem; }
+      .clients-inner { flex-direction: column; gap: 1rem; }
+      .client-pills { flex-direction: column; gap: 1rem; }
+      #tools { padding: 2.5rem 1.25rem; }
+      #industries { padding: 1.75rem 1.25rem; }
+      .industries-list { flex-direction: column; }
+      .industry-item { border-right: none; border-bottom: 1px solid var(--bone-dark); margin-right: 0; padding-right: 0; padding-left: 0; }
+      .industry-item:last-child { border-bottom: none; }
+      .footer-top { flex-direction: column; }
+      .btn-signal, .btn-ghost-light, .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="/" class="wordmark nav-wordmark wm-light">deltron<span class="sl">/</span>ai</a>
+  <ul class="nav-links">
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#process" class="nav-link">How we work</a></li>
+    <li><a href="#work" class="nav-link">Work</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start a conversation →</a>
+</nav>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="glow glow-c"></div>
+
+  <!-- Abstract SVG diagram — background visual -->
+  <svg class="hero-diagram" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Grid lines -->
+    <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+      <line x1="0" y1="100" x2="800" y2="100"/>
+      <line x1="0" y1="200" x2="800" y2="200"/>
+      <line x1="0" y1="300" x2="800" y2="300"/>
+      <line x1="0" y1="400" x2="800" y2="400"/>
+      <line x1="0" y1="500" x2="800" y2="500"/>
+      <line x1="100" y1="0" x2="100" y2="600"/>
+      <line x1="200" y1="0" x2="200" y2="600"/>
+      <line x1="300" y1="0" x2="300" y2="600"/>
+      <line x1="400" y1="0" x2="400" y2="600"/>
+      <line x1="500" y1="0" x2="500" y2="600"/>
+      <line x1="600" y1="0" x2="600" y2="600"/>
+      <line x1="700" y1="0" x2="700" y2="600"/>
+    </g>
+    <!-- Flow connectors -->
+    <g stroke="rgba(216,83,30,0.25)" stroke-width="1.5" stroke-dasharray="4 4">
+      <line x1="150" y1="180" x2="350" y2="280"/>
+      <line x1="350" y1="280" x2="550" y2="180"/>
+      <line x1="550" y1="180" x2="680" y2="300"/>
+      <line x1="150" y1="380" x2="350" y2="280"/>
+      <line x1="350" y1="280" x2="350" y2="420"/>
+    </g>
+    <!-- Nodes -->
+    <circle cx="150" cy="180" r="18" fill="rgba(216,83,30,0.2)" stroke="rgba(216,83,30,0.5)" stroke-width="1.5"/>
+    <circle cx="150" cy="180" r="6" fill="#D8531E"/>
+    <circle cx="350" cy="280" r="24" fill="rgba(216,83,30,0.15)" stroke="rgba(216,83,30,0.6)" stroke-width="1.5"/>
+    <circle cx="350" cy="280" r="8" fill="#D8531E"/>
+    <circle cx="550" cy="180" r="18" fill="rgba(216,83,30,0.2)" stroke="rgba(216,83,30,0.5)" stroke-width="1.5"/>
+    <circle cx="550" cy="180" r="6" fill="#D8531E"/>
+    <circle cx="680" cy="300" r="14" fill="rgba(168,156,133,0.15)" stroke="rgba(168,156,133,0.4)" stroke-width="1.5"/>
+    <circle cx="680" cy="300" r="5" fill="#A89C85"/>
+    <circle cx="150" cy="380" r="14" fill="rgba(168,156,133,0.15)" stroke="rgba(168,156,133,0.4)" stroke-width="1.5"/>
+    <circle cx="150" cy="380" r="5" fill="#A89C85"/>
+    <circle cx="350" cy="420" r="18" fill="rgba(168,156,133,0.15)" stroke="rgba(168,156,133,0.4)" stroke-width="1.5"/>
+    <circle cx="350" cy="420" r="6" fill="#A89C85"/>
+    <!-- Labels -->
+    <text x="170" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,255,255,0.35)" letter-spacing="0.05em">INPUT</text>
+    <text x="370" y="276" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,255,255,0.35)" letter-spacing="0.05em">AI LAYER</text>
+    <text x="570" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(255,255,255,0.35)" letter-spacing="0.05em">OUTPUT</text>
+    <text x="170" y="376" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(168,156,133,0.5)" letter-spacing="0.05em">SOURCE</text>
+    <text x="370" y="416" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(168,156,133,0.5)" letter-spacing="0.05em">STORAGE</text>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">AI &amp; Automation Consultancy · Sydney, Australia (AEST/AEDT)</div>
+    <h1 class="hero-h1">
+      AI that <em>ships.</em><br>Systems that run.
+    </h1>
+    <p class="hero-sub">
+      We design, build, and deploy AI and automation for businesses that need
+      results — not slide decks. End-to-end, from strategy to handover.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-signal">Book a discovery call →</a>
+      <a href="#work" class="btn-ghost-light">See our work</a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="fade-up">
+        <div class="metric-val">15<span>+</span></div>
+        <div class="metric-lbl">Years in enterprise tech</div>
+      </div>
+      <div class="fade-up">
+        <div class="metric-val">$50<span>M</span></div>
+        <div class="metric-lbl">Largest project delivered</div>
+      </div>
+      <div class="fade-up">
+        <div class="metric-val">6<span>wk</span></div>
+        <div class="metric-lbl">Typical time to first automation live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLIENTS ═════════════════════════════════════════════════════ -->
+<div id="clients">
+  <div class="clients-inner">
+    <div class="clients-lbl">Working with</div>
+    <div class="divider-v"></div>
+    <div class="client-pills">
+      <div class="client-pill">
+        <div class="client-pill-name">Aerofloat</div>
+        <div class="client-pill-sector">Environmental Engineering</div>
+      </div>
+      <div class="client-pill">
+        <div class="client-pill-name">Sevel</div>
+        <div class="client-pill-sector">Radiology / Medical Imaging</div>
+      </div>
+      <div class="client-pill">
+        <div class="client-pill-name">Bounce Creative</div>
+        <div class="client-pill-sector">Creative Services</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INDUSTRIES ══════════════════════════════════════════════════ -->
+<div id="industries">
+  <div class="industries-inner">
+    <div class="industries-lbl">Industries we work in</div>
+    <div class="industries-list">
+      <div class="industry-item">
+        <div class="industry-name">Healthcare &amp; Radiology</div>
+        <div class="industry-desc">HL7, PACS, clinical systems integration</div>
+      </div>
+      <div class="industry-item">
+        <div class="industry-name">Environmental &amp; Engineering</div>
+        <div class="industry-desc">AI ops, project intelligence, document automation</div>
+      </div>
+      <div class="industry-item">
+        <div class="industry-name">Professional Services</div>
+        <div class="industry-desc">Workflow automation, CRM integration, reporting</div>
+      </div>
+      <div class="industry-item">
+        <div class="industry-name">HCM &amp; Enterprise IT</div>
+        <div class="industry-desc">SAP, Dayforce, RPA, M365, Entra ID</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ════════════════════════════════════════════════════ -->
+<section id="services" class="sec">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Services</div>
+      <h2 class="sec-h2">Four things we do well</h2>
+      <p class="sec-sub">We focus on four capabilities we've built deep expertise in. No generalism, no dilution.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc fade-up">
+        <div class="svc-num">01</div>
+        <svg class="svc-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 16h24M16 4v24M8 8l16 16M24 8L8 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>AI Strategy &amp; Roadmapping</h3>
+        <p>Assess your current workflows, identify high-value automation opportunities, and build a prioritised roadmap with business cases. Every item has an owner, a timeline, and a number attached.</p>
+        <div class="svc-tag-list">
+          <span class="svc-tag">Process audit</span>
+          <span class="svc-tag">Opportunity mapping</span>
+          <span class="svc-tag">ROI modelling</span>
+        </div>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-num">02</div>
+        <svg class="svc-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="18" y="4" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="18" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="18" y="18" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h3>AI Infrastructure</h3>
+        <p>On-prem and cloud AI deployment. Model selection, fine-tuning, and integration into your existing stack. Whether it's a local LLM on your own hardware or a managed API, we set it up properly and hand it over.</p>
+        <div class="svc-tag-list">
+          <span class="svc-tag">Local LLMs</span>
+          <span class="svc-tag">Cloud APIs</span>
+          <span class="svc-tag">M365 / Entra</span>
+          <span class="svc-tag">Linux infra</span>
+        </div>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-num">03</div>
+        <svg class="svc-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="7" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="25" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 16h6M19 16h6M16 10v6M16 19v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Process Automation</h3>
+        <p>End-to-end workflow automation using RPA, AI agents, and systems integration. We map the process, pick the right tool for each step, build it, and hand it over with documentation that won't gather dust.</p>
+        <div class="svc-tag-list">
+          <span class="svc-tag">UiPath</span>
+          <span class="svc-tag">n8n</span>
+          <span class="svc-tag">Python</span>
+          <span class="svc-tag">HL7 / FHIR</span>
+        </div>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-num">04</div>
+        <svg class="svc-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="18" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h24M9 8V6M23 8V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 18h6M8 22h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>AI Tooling &amp; Dashboards</h3>
+        <p>Custom AI-powered tools, operational dashboards, and internal apps that give your team real leverage. Built to run, not to demo. Designed so non-technical staff can actually use them.</p>
+        <div class="svc-tag-list">
+          <span class="svc-tag">Custom dashboards</span>
+          <span class="svc-tag">Internal tools</span>
+          <span class="svc-tag">AI agents</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ══════════════════════════════════════════════════════ -->
+<section id="process" class="sec dot-grid-dark" style="position:relative;">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Engagement model</div>
+      <h2 class="sec-h2" style="color:var(--bone);">How we work</h2>
+      <p class="sec-sub" style="color:var(--sandstone);">Four stages. Clearly scoped. No surprises. From discovery to a system your team operates independently.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step fade-up">
+        <div class="step-num">01 · Discovery</div>
+        <div class="step-title">Map the terrain</div>
+        <p class="step-desc">2–3 working sessions to understand your workflows, tools, team, and pain points. Output: a concrete problem statement and a ranked opportunity list, not a deck about opportunities.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">02 · Design</div>
+        <div class="step-title">Specify before building</div>
+        <p class="step-desc">Scope the highest-value items first. Define success metrics, data flows, and integration points before writing a line of code or configuring a tool. Prevents expensive rework.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">03 · Build</div>
+        <div class="step-title">Ship in weeks, not quarters</div>
+        <p class="step-desc">Iterative delivery in your environment. Working systems, not presentations about working systems. You test it, we fix it, it ships. Typical time from kick-off to first automation live: 6 weeks.</p>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">04 · Handover</div>
+        <div class="step-title">You own it</div>
+        <p class="step-desc">Documentation, training, and support structured so your team can operate and extend the system independently. The goal is for you not to need us — unless you want to build the next thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORK ═════════════════════════════════════════════════════════ -->
+<section id="work" class="sec">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Selected work</div>
+      <h2 class="sec-h2">In the field</h2>
+      <p class="sec-sub">Real projects. Real outcomes. Live engagements or recently completed — not cleaned-up retrospectives.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card fade-up">
+        <span class="work-tag">AI Infrastructure</span>
+        <h3>Private on-prem AI for an environmental engineering firm</h3>
+        <p>Deployed a private AI infrastructure running local LLMs — keeping sensitive project and client data completely off public cloud. Integrated with Microsoft 365, completed full Entra ID tenant setup, and built an operational AI dashboard for daily team use.</p>
+        <div class="outcome-block">
+          <div class="outcome-lbl">Outcome</div>
+          <div class="outcome-text">Private AI running in-house. Full M365 rollout complete. Team adopted AI tools within the first week.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-tag">Systems Integration</span>
+        <h3>Radiology HL7 messaging bus and intelligent assignment engine</h3>
+        <p>Built the integration architecture for a radiology scheduling platform — connecting disparate hospital systems via HL7 messaging and automating radiologist assignment based on study type, workload, availability, and reporting location.</p>
+        <div class="outcome-block">
+          <div class="outcome-lbl">Outcome</div>
+          <div class="outcome-text">End-to-end accession routing from referral to radiologist assignment. Live integration testing underway.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-tag">AI Tooling</span>
+        <h3>Live operational dashboard: gantt, CRM, and team views</h3>
+        <p>Designed and built a custom web dashboard for a project-driven engineering business — real-time project tracking, gantt visualisation, CRM snapshot, and a wall-mounted TV display mode. Replaced three separate tools the team had outgrown.</p>
+        <div class="outcome-block">
+          <div class="outcome-lbl">Outcome</div>
+          <div class="outcome-text">Three tools replaced by one. Running on LAN, updated in real-time. Operations floor visibility transformed.</div>
+        </div>
+      </div>
+
+      <div class="work-card fade-up">
+        <span class="work-tag">Strategy &amp; Roadmap</span>
+        <h3>AI readiness assessment and phased rollout plan</h3>
+        <p>Ran a structured AI readiness process for a services business — audited existing workflows, identified the highest-value automation candidates, modelled ROI, and built a phased implementation plan the team could execute without external help after handover.</p>
+        <div class="outcome-block">
+          <div class="outcome-lbl">Outcome</div>
+          <div class="outcome-text">Phased roadmap delivered. First automations live within 6 weeks of kick-off. Team self-sufficient on tooling.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIAL ══════════════════════════════════════════════════ -->
+<div id="testimonial">
+  <div class="testimonial-grid"></div>
+  <div class="testimonial-rule"></div>
+  <div class="testimonial-inner">
+    <div class="testimonial-lbl">Client perspective</div>
+    <blockquote class="testimonial-quote">
+      &ldquo;Tristan shipped a working AI infrastructure in under 8 weeks — something we estimated would take six months internally.
+      He understands operational systems at a depth most consultants don&rsquo;t.
+      The team adopted the tools without stumbling. He built it right the first time.&rdquo;
+    </blockquote>
+    <div class="testimonial-attr">Director of Operations</div>
+    <div class="testimonial-role">Aerofloat Environmental Engineering</div>
+  </div>
+</div>
+
+<!-- ═══ TOOLS ═════════════════════════════════════════════════════════ -->
+<div id="tools">
+  <div class="tools-inner">
+    <div class="tools-lbl">Tools &amp; platforms we work with</div>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">n8n</span>
+      <span class="tag">UiPath Studio</span>
+      <span class="tag">SAP BTP BPA</span>
+      <span class="tag">Microsoft 365</span>
+      <span class="tag">Entra ID / Azure AD</span>
+      <span class="tag">Anthropic Claude</span>
+      <span class="tag">OpenAI API</span>
+      <span class="tag">Ollama</span>
+      <span class="tag">HL7 / FHIR</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Ubuntu Linux</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Notion</span>
+      <span class="tag">Xero</span>
+      <span class="tag">Jira</span>
+      <span class="tag">Toggl</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═════════════════════════════════════════════════════════ -->
+<section id="about" class="sec">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">About</div>
+      <h2 class="sec-h2">One person.<br>15 years of enterprise delivery.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-body">
+          DeltronAI is Tristan Rogers — an enterprise technical project manager
+          and AI consultant based in Sydney. 15 years delivering complex systems:
+          14 at Intelerad Medical Imaging across Australia, New Zealand, and internationally
+          (including a $50M PACS replacement program for Western Australian public hospitals),
+          then HCM and RPA automation at Cognetics (EPI-USE).
+        </p>
+        <p class="about-body-2">
+          Deep background in HL7 and medical imaging informatics. Then a decade-plus of
+          enterprise project management, followed by HCM and RPA automation delivery at
+          Cognetics (EPI-USE) — Dayforce, SAP BTP BPA, UiPath.
+          Now I work with businesses that deploy AI operationally, not for strategy decks.
+        </p>
+        <p class="about-body-2">
+          I work as a solo consultant. That means you deal with the person building the thing,
+          not an account manager. Every engagement is direct, scoped tightly, and delivered
+          without the overhead of a large firm.
+        </p>
+        <div class="creds">
+          <div class="cred">
+            <div class="cred-dot"></div>
+            <div class="cred-text"><strong>Senior Technical PM</strong> — Intelerad Medical Imaging. 14 years. Led $50M WA Public Hospital PACS replacement.</div>
+          </div>
+          <div class="cred">
+            <div class="cred-dot"></div>
+            <div class="cred-text"><strong>Delivery Lead</strong> — Cognetics (EPI-USE). HCM and RPA automation. Dayforce, SAP BTP BPA, UiPath.</div>
+          </div>
+          <div class="cred">
+            <div class="cred-dot"></div>
+            <div class="cred-text"><strong>Red Hat Certified Systems Administrator</strong> — Linux infrastructure.</div>
+          </div>
+          <div class="cred">
+            <div class="cred-dot"></div>
+            <div class="cred-text"><strong>Healthcare IT background</strong> — HL7/FHIR, PACS, radiology informatics, clinical systems integration.</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-panel">
+        <div class="quote-panel-grid"></div>
+        <div class="quote-panel-signal"></div>
+        <div style="position:relative;">
+          <span class="big-quote">"</span>
+          <p class="quote-text">
+            I don't do AI strategy theatre. I build the thing, hand it over,
+            and it runs. If it doesn't run, we fix it until it does.
+            That's the whole deal.
+          </p>
+          <div class="quote-attr">Tristan Rogers</div>
+          <div class="quote-role">Principal Consultant, DeltronAI · Sydney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ══════════════════════════════════════════════════════ -->
+<section id="contact" class="sec dot-grid-dark" style="position:relative;">
+  <div class="contact-inner">
+    <div>
+      <div class="sec-label">Get in touch</div>
+      <h2 class="sec-h2">Ready to build something?</h2>
+      <p class="sec-sub">
+        Start with a 30-minute discovery call. We'll map your highest-value AI and automation
+        opportunities — no pitch deck, no vague commitments. Just a clear picture of what's
+        worth doing and a realistic sense of what it takes to get there.
+      </p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-lbl">Book a discovery call</div>
+      <h3>Let's talk about your workflows</h3>
+      <p>Tell me where you're losing time, where things break, and where your team is doing things
+         manually that shouldn't need to be. We'll figure out what's worth automating.</p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <a href="https://calendly.com/deltronai/discovery" target="_blank" rel="noopener" class="btn-signal" style="font-size:13px;padding:0.75rem 1.5rem;">
+          Book 30-min call →
+        </a>
+        <a href="mailto:tristan@deltronai.com.au" class="btn-ghost" style="font-size:13px;padding:0.75rem 1.5rem;border:1.5px solid var(--bone-dark);color:var(--sandstone);text-decoration:none;display:inline-flex;align-items:center;">
+          Email directly
+        </a>
+      </div>
+      <div style="margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--bone-dark);">
+        <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sandstone);margin-bottom:0.6rem;">Typical engagement</div>
+        <div style="font-size:13px;color:var(--anthracite-60);line-height:1.6;">Projects from $15k fixed scope. Day rate available for ongoing work. Retainer arrangements for active clients.</div>
+      </div>
+      <div class="contact-abn" style="margin-top:1rem;">DeltronAI · ABN 61 583 092 439 · Miranda, NSW · Australia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══════════════════════════════════════════════════════════ -->
+<section style="background:var(--bone-mid);padding:5rem 2.5rem;border-top:1px solid var(--bone-dark);">
+  <div style="max-width:780px;margin:0 auto;">
+    <div class="sec-label" style="margin-bottom:0.75rem;">Common questions</div>
+    <h2 class="sec-h2" style="margin-bottom:3rem;">Before you reach out</h2>
+    <div id="faq-list" style="display:flex;flex-direction:column;gap:0;border-top:1px solid var(--bone-dark);">
+
+      <details class="faq-item">
+        <summary class="faq-q">What's the minimum project size?</summary>
+        <p class="faq-a">Most engagements start at $15k. Below that, there's rarely enough scope to deliver something that runs reliably and can be handed over properly. If you have a smaller, sharper problem, reach out anyway — sometimes a focused 2-week sprint is the right answer.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Do you work remotely?</summary>
+        <p class="faq-a">Yes. Most project work is fully remote. For complex discovery or integration testing, an on-site visit is sometimes worth the investment — we'll flag it if that's the case.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">What's the typical timeline from kick-off to first automation live?</summary>
+        <p class="faq-a">6 weeks for most projects. Discovery takes 1–2 weeks. Design and spec takes 1–2 weeks. Build and testing takes 2–3 weeks. Handover runs alongside build. Larger integrations (HL7, multi-system) take 3–6 months.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Do you sign NDAs?</summary>
+        <p class="faq-a">Yes. Standard NDA as part of the engagement agreement before any access or briefings. Happy to review your template or use ours.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">What happens after handover?</summary>
+        <p class="faq-a">The goal is for your team to own and operate the system independently. Every project includes documentation and a walkthrough session. Post-handover support is available on a day-rate basis — but most clients don't need it for routine operations.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Do you do training-only or advisory-only work?</summary>
+        <p class="faq-a">No. We build working systems. If you need someone to brief your team on AI or run a workshop, there are better options for that. We're here when there's something real to build.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid var(--bone-dark);
+  }
+  .faq-q {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--anthracite);
+    padding: 1.25rem 0;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    user-select: none;
+  }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-q:hover { background: var(--bone-dark); padding-left: 0.5rem; margin-left: -0.5rem; }
+  .faq-q::after {
+    content: '+';
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--signal);
+    flex-shrink: 0;
+    line-height: 1;
+    transition: transform 0.2s;
+  }
+  details[open] .faq-q::after {
+    content: '−';
+  }
+  .faq-a {
+    font-size: 14px;
+    color: var(--anthracite-60);
+    line-height: 1.7;
+    padding-bottom: 1.25rem;
+    max-width: 640px;
+  }
+</style>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="wordmark footer-wm wm-light">deltron<span class="sl">/</span>ai</a>
+        <p class="footer-tag">AI and automation consultancy. Sydney-based, working nationally.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">AI Strategy &amp; Roadmapping</a>
+          <a href="#services">AI Infrastructure</a>
+          <a href="#services">Process Automation</a>
+          <a href="#services">AI Tooling &amp; Dashboards</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#process">How we work</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:tristan@deltronai.com.au">tristan@deltronai.com.au</a>
+          <a href="https://deltronai.com.au">deltronai.com.au</a>
+          <a href="https://linkedin.com/in/tristanrogers" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">© 2026 DeltronAI — Tristan Rogers · ABN 61 583 092 439</div>
+      <div class="footer-legal">Miranda NSW 2228 · Australia · AEST/AEDT (UTC+10/+11)</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPTS ═══════════════════════════════════════════════════════ -->
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.85);
+  }, { passive: true });
+
+  // Fade-up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const delay = Array.from(e.target.parentElement.children).indexOf(e.target) * 70;
+        setTimeout(() => e.target.classList.add('in'), delay);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
